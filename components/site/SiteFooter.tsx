@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY, FOUNDER_LINKS, NAV, SERVICES } from "@/lib/site";
+import { COMPANY, COMPANY_SOCIAL, FOUNDER_LINKS, NAV, SERVICES } from "@/lib/site";
 import { ArrowUpRight } from "./Icons";
 import Mark from "./Mark";
 
@@ -33,6 +33,15 @@ export default function SiteFooter() {
                 {COMPANY.email}
               </a>
             </p>
+            <ul className="footer-gap">
+              {COMPANY_SOCIAL.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label} <ArrowUpRight />
+                  </a>
+                </li>
+              ))}
+            </ul>
             <h2 className="label footer-gap">Founder</h2>
             <ul>
               {FOUNDER_LINKS.map((l) => (

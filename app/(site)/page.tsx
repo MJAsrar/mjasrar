@@ -9,7 +9,7 @@ import StackRail from "@/components/site/StackRail";
 import Testimonial from "@/components/site/Testimonial";
 import TwistedRing from "@/components/site/TwistedRing";
 import WorkShowcase from "@/components/site/WorkShowcase";
-import { COMPANY, FAQ, PROCESS, SERVICES, STATS, TESTIMONIALS, WORK } from "@/lib/site";
+import { COMPANY, COMPANY_SOCIAL, FAQ, PROCESS, SERVICES, STATS, TESTIMONIALS, WORK } from "@/lib/site";
 
 const organization = {
   "@context": "https://schema.org",
@@ -22,6 +22,7 @@ const organization = {
   description: COMPANY.description,
   founder: { "@type": "Person", name: COMPANY.founder },
   address: { "@type": "PostalAddress", addressLocality: COMPANY.city, addressCountry: "PK" },
+  sameAs: COMPANY_SOCIAL.map((l) => l.href),
 };
 
 export default function HomePage() {

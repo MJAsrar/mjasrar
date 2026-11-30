@@ -32,6 +32,12 @@ export const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
+// The company's own social accounts (the founder's are below).
+export const COMPANY_SOCIAL = [
+  { href: "https://www.instagram.com/mjasrar.site/", label: "Instagram" },
+  { href: "https://www.facebook.com/profile.php?id=61597054532285", label: "Facebook" },
+];
+
 export const FOUNDER_LINKS = [
   { href: "https://www.linkedin.com/in/junaid-asrar-88671b226/", label: "LinkedIn" },
   { href: "https://github.com/MJAsrar", label: "GitHub" },
