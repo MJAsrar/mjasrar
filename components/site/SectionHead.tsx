@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 
-// Numbered section label, heading, and an optional note set to the right.
+// Section heading with an optional note under it. `n` and `label` are kept for
+// call sites but no longer shown: numbering only belongs on real sequences.
 export default function SectionHead({
-  n,
-  label,
   title,
   id,
   children,
@@ -17,10 +16,6 @@ export default function SectionHead({
   return (
     <div className="sec-head">
       <div>
-        <p className="label">
-          <b>{n}</b>
-          {label}
-        </p>
         <h2 id={id}>{title}</h2>
       </div>
       {children && <p className="sec-note">{children}</p>}

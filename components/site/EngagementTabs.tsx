@@ -75,7 +75,7 @@ export default function EngagementTabs() {
           <Link className="btn btn-block" href="/contact">
             Discuss a {e.name.toLowerCase()} <ArrowUpRight />
           </Link>
-          <p className="engage-note">Scope and price are quoted for each engagement.</p>
+          <p className="engage-note">Projects start from $300. Scope and a fixed price are agreed in writing before work starts.</p>
         </div>
       </div>
     </div>

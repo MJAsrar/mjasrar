@@ -1,54 +1,34 @@
 import Link from "next/link";
-import { COMPANY } from "@/lib/site";
 import BookCall from "./BookCall";
 import { ArrowUpRight } from "./Icons";
-import TwistedRing from "./TwistedRing";
+import WhatsAppLink from "./WhatsAppLink";
 
-// The dark closing band used at the end of most pages.
-export default function ContactBand({ n }: { n?: string }) {
+// The closing call to action used at the end of most pages.
+// `n` is kept for older call sites; section numbers are no longer shown.
+export default function ContactBand({}: { n?: string }) {
   return (
-    <section className="band-dark" aria-labelledby="contact-title" data-theme="dark">
-      <div className="wrap band-grid">
-        <div className="band-copy">
-          <p className="label">
-            {n && <b>{n}</b>}
-            Contact
+    <section className="st-close" aria-labelledby="contact-title">
+      <div className="st-wrap close-grid">
+        <div>
+          <h2 id="contact-title">Tell us what your customers keep asking.</h2>
+          <p>
+            Send a short brief, book a call or message us. We reply within one working day, and if AI isn’t the right
+            answer, we’ll say so.
           </p>
-          <h2 id="contact-title">
-            Tell us what you want to automate.
-          </h2>
-          <p className="band-lead">
-            Book a call, send a short brief or email us. If AI isn’t the right answer, we’ll say so.
-          </p>
-          <div className="actions">
-            <BookCall from="contact-band" />
-            <Link className={COMPANY.booking ? "btn btn-ghost" : "btn"} href="/contact">
-              Send a project brief <ArrowUpRight />
-            </Link>
-            {!COMPANY.booking && (
-              <a className="btn btn-ghost" href={`mailto:${COMPANY.email}`}>
-                Email us
-              </a>
-            )}
-          </div>
-          <dl className="band-facts">
-            <div>
-              <dt className="label">Email</dt>
-              <dd>
-                <a className="u-link" href={`mailto:${COMPANY.email}`}>
-                  {COMPANY.email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="label">Studio</dt>
-              <dd>
-                {COMPANY.city}, {COMPANY.country} ({COMPANY.timezone})
-              </dd>
-            </div>
-          </dl>
         </div>
-        <TwistedRing className="band-ring" />
+        <div className="close-actions">
+          <Link className="st-btn" href="/contact">
+            Send a brief <ArrowUpRight />
+          </Link>
+          <WhatsAppLink
+            from="contact-band"
+            className="st-btn st-btn-ghost"
+            text="Hi MJAsrar, I saw your website and I’d like to talk about a project."
+          >
+            WhatsApp us
+          </WhatsAppLink>
+          <BookCall from="contact-band" className="st-btn st-btn-ghost" />
+        </div>
       </div>
     </section>
   );

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ContactBand from "@/components/site/ContactBand";
 import { ArrowUpRight } from "@/components/site/Icons";
 import SectionHead from "@/components/site/SectionHead";
-import { COMPANY, FOUNDER_LINKS, PRINCIPLES } from "@/lib/site";
+import { COMPANY, FOUNDER_LINKS, PRINCIPLES, TEAM } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "MJAsrar is a single-member software company registered in Pakistan and based in Islamabad, founded by AI engineer Junaid Asrar.",
+    "MJAsrar is a team of three in Islamabad building AI assistants and software for businesses worldwide: Junaid Asrar, Hashir Khan and Dilawar Rasool.",
   alternates: { canonical: "/about" },
 };
 
@@ -16,11 +16,10 @@ export default function AboutPage() {
     <>
       <header className="page-head">
         <div className="wrap">
-          <p className="label">About</p>
-          <h1>A small software company in Islamabad.</h1>
+          <h1>AI assistants and software, built by three people you can reach.</h1>
           <p className="page-lead">
-            MJAsrar is registered in Pakistan as a single-member company. We build AI systems and the software around them
-            for businesses and institutions here and abroad, and we stay with clients after launch.
+            We build AI systems and the software around them for businesses and institutions worldwide, from our base in
+            Islamabad. You talk to the people who build your system, and we stay with you after launch.
           </p>
         </div>
       </header>
@@ -31,11 +30,8 @@ export default function AboutPage() {
             Four rules we learned shipping AI to real customers.
           </SectionHead>
           <ul className="principles">
-            {PRINCIPLES.map((p, i) => (
+            {PRINCIPLES.map((p) => (
               <li key={p.title}>
-                <p className="label">
-                  <b>{String(i + 1).padStart(2, "0")}</b>
-                </p>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </li>
@@ -47,13 +43,24 @@ export default function AboutPage() {
       <section className="sec sec-tint" aria-labelledby="founder-title">
         <div className="wrap split">
           <div>
-            <p className="label">
-              <b>02</b>Founder
-            </p>
-            <h2 id="founder-title">The person who builds it.</h2>
-            <p className="founder-name">{COMPANY.founder}</p>
+            <h2 id="founder-title">The team.</h2>
+            <ul className="team-list">
+              {TEAM.map((t) => (
+                <li key={t.name}>
+                  <span className="avatar" aria-hidden="true">
+                    {t.initials}
+                  </span>
+                  <b>{t.name}</b>
+                  <span>{t.role}</span>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="founder-body">
+            <p>
+              MJAsrar is three co-founders: Junaid Asrar, Hashir Khan and Dilawar Rasool. Between us we design, build, test
+              and support every system ourselves, so the people you speak to are the people doing the work.
+            </p>
             <p>
               Junaid Asrar is an AI engineer who studied computer science at FAST–NUCES Islamabad and has built production AI
               in industry roles: autonomous agents, retrieval systems and real-time computer vision.
@@ -65,7 +72,7 @@ export default function AboutPage() {
             </p>
             <div className="actions">
               <a className="btn" href={COMPANY.portfolio}>
-                See Junaid’s portfolio <ArrowUpRight />
+                Junaid’s portfolio <ArrowUpRight />
               </a>
               {FOUNDER_LINKS.map((l) => (
                 <a key={l.href} className="btn btn-ghost" href={l.href} target="_blank" rel="noopener noreferrer">
@@ -80,9 +87,6 @@ export default function AboutPage() {
       <section className="sec" aria-labelledby="company-title">
         <div className="wrap split">
           <div>
-            <p className="label">
-              <b>03</b>Company
-            </p>
             <h2 id="company-title">Company details.</h2>
           </div>
           <dl className="facts">

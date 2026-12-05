@@ -317,11 +317,6 @@ p { text-wrap: pretty; }
 .footer-cols a:hover { color: var(--fg); }
 .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; margin-top: 64px; padding-block: 20px; border-top: 1px solid var(--line); color: var(--fg-3); font: 500 11px/1.5 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
 .footer-brand { display: inline-flex; align-items: center; gap: 10px; }
-.footer-wordmark {
-  margin: 8px 0 -0.2em; text-align: center; white-space: nowrap; user-select: none;
-  font-size: 21vw; font-weight: 800; line-height: 0.8; letter-spacing: -0.065em; text-transform: uppercase;
-  background: linear-gradient(180deg, var(--bg-3) 20%, transparent 95%); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
 
 /* ---------- inner pages ---------- */
 .page-head { padding: calc(var(--header-h) + clamp(56px, 8vw, 112px)) 0 clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
@@ -467,7 +462,7 @@ p { text-wrap: pretty; }
 .chat-handoff { display: flex; align-items: center; gap: 8px; margin: 6px 14px 16px; padding: 9px 12px; border-radius: 10px; background: var(--chat-note); color: var(--chat-fg); font: 500 11.5px/1.35 var(--mono); }
 .chat-handoff .icon { flex: none; color: #1f9d55; }
 .chat-mock figcaption { margin-top: 14px; color: var(--fg-3); font-size: 13px; line-height: 1.5; }
-:root { --chat-bg: #efeae2; --chat-head: #075e54; --chat-in: #ffffff; --chat-out: #d9fdd3; --chat-fg: #111b21; --chat-muted: #667781; --chat-note: rgba(255, 255, 255, 0.75); }
+:root { --chat-bg: #efeae2; --chat-head: #075e54; --chat-in: #ffffff; --chat-out: #d9fdd3; --chat-fg: #111b21; --chat-muted: #54656f; --chat-note: rgba(255, 255, 255, 0.75); }
 [data-theme="dark"] { --chat-bg: #0b141a; --chat-head: #1f2c34; --chat-in: #202c33; --chat-out: #005c4b; --chat-fg: #e9edef; --chat-muted: #8696a0; --chat-note: rgba(32, 44, 51, 0.9); }
 
 .lp-industries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
@@ -578,6 +573,7 @@ p { text-wrap: pretty; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Movement stops; short fades and colour changes stay (see studio.css). */
+  .rail-track { animation: none; }
   html { scroll-behavior: auto; }
 }

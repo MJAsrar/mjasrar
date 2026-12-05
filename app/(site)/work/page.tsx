@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactBand from "@/components/site/ContactBand";
 import WorkCover from "@/components/site/WorkCover";
-import { COMPANY, WORK, type CaseStudy } from "@/lib/site";
+import { WORK, type CaseStudy } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -38,15 +38,10 @@ export default function WorkPage() {
     <>
       <header className="page-head">
         <div className="wrap">
-          <p className="label">Work</p>
           <h1>Shipped, and in use.</h1>
           <p className="page-lead">
-            Systems running for clients in government, retail and export, and products we build to push our own skills
-            further. More is in{" "}
-            <a className="u-link" href={COMPANY.portfolio}>
-              {COMPANY.founder}’s portfolio
-            </a>
-            .
+            Systems running for clients in government, retail and export, and products of our own, including Recepza, our
+            WhatsApp receptionist for clinics.
           </p>
         </div>
       </header>
@@ -54,15 +49,11 @@ export default function WorkPage() {
       <section className="sec">
         <div className="wrap">
           <div className="work-group">
-            <p className="label">
-              <b>01</b>Client work
-            </p>
+            <h2 className="work-group-title">Client work</h2>
             <Grid items={WORK.filter((w) => w.kind === "client")} />
           </div>
           <div className="work-group">
-            <p className="label">
-              <b>02</b>Our own products
-            </p>
+            <h2 className="work-group-title">Our own products</h2>
             <Grid items={WORK.filter((w) => w.kind === "product")} />
           </div>
         </div>

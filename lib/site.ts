@@ -25,6 +25,13 @@ export function whatsappLink(text?: string) {
   return `https://wa.me/${COMPANY.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 }
 
+// The three co-founders. Portraits aren't available yet, so pages show initials.
+export const TEAM = [
+  { name: "Junaid Asrar", initials: "JA", role: "Co-founder" },
+  { name: "Hashir Khan", initials: "HK", role: "Co-founder" },
+  { name: "Dilawar Rasool", initials: "DR", role: "Co-founder" },
+];
+
 export const NAV = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
@@ -312,6 +319,28 @@ export const WORK: CaseStudy[] = [
     services: ["offline", "web", "cloud"],
   },
   {
+    slug: "recepza",
+    kind: "product",
+    short: "Recepza",
+    status: "Live",
+    title: "Recepza, a WhatsApp receptionist for clinics",
+    client: "Our own product",
+    sector: "Healthcare and WhatsApp AI",
+    place: "Pakistan",
+    summary: "Answers patients on a clinic’s WhatsApp number and books their appointments, day and night.",
+    challenge:
+      "Patients message clinics on WhatsApp at all hours to ask questions and book appointments. Reception staff can’t answer every message, and requests that arrive after closing are often lost.",
+    solution:
+      "Recepza connects to a clinic’s own WhatsApp number through the official WhatsApp Business Platform. It answers common patient questions and books appointments in the conversation, so the clinic’s WhatsApp keeps working after the front desk has gone home.",
+    highlights: [
+      { figure: "Approved", label: "by Meta through App Review for the WhatsApp Business Platform" },
+      { figure: "PKR 4,999", label: "a month for a single clinic on the Solo plan" },
+    ],
+    stack: ["WhatsApp Business Platform"],
+    services: ["chatbots"],
+    url: "https://recepza.mjasrar.site",
+  },
+  {
     slug: "autopsy",
     kind: "product",
     short: "Autopsy",
@@ -499,12 +528,12 @@ export const PRINCIPLES = [
 
 export const FAQ = [
   {
-    q: "Do you work with clients outside Pakistan?",
-    a: "Yes. We work remotely and have delivered for clients in Pakistan and abroad, including an export manufacturer in China. We’re based in Islamabad (PKT, UTC+5), one to two hours ahead of the Gulf, with a good overlap with mornings in the UK and Europe. Calls, documents and contracts are in English.",
+    q: "Where are you, and how do we work together?",
+    a: "We’re a team of three in Islamabad (UTC+5), working remotely with clients worldwide, including an export manufacturer in China. Our day overlaps with mornings in the UK and Europe, the whole Gulf working day and late evenings in the US. Calls, documents and contracts are in English, and you can reach us on WhatsApp.",
   },
   {
     q: "How do you price a project?",
-    a: "Every project has a fixed price, agreed in writing with the scope before work starts, so you know what you’re paying for. If you’d rather start small, a discovery sprint tests the idea on your own data first. Each quote also estimates the monthly running costs.",
+    a: "Projects start from $300. Every project has a fixed price, agreed in writing with the scope before work starts, so you know what you’re paying for. If you’d rather start small, a discovery sprint tests the idea on your own data first. Each quote also estimates the monthly running costs.",
   },
   {
     q: "Which languages can an assistant handle?",

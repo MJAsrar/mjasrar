@@ -1,9 +1,21 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { type FormEvent, startTransition, useActionState, useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { sendBrief, type BriefState } from "@/lib/brief";
 import { COMPANY, SERVICES } from "@/lib/site";
+
+// Plain-language choices for people who don't know the technical names.
+const NEEDS: Record<string, string> = {
+  agents: "Automate a process",
+  chatbots: "Answer customers on WhatsApp or my website",
+  rag: "Search our own documents",
+  voice: "Answer phone calls or voice notes",
+  vision: "Read images, video or documents",
+  web: "A website or web app",
+  offline: "Software that works offline",
+  cloud: "Hosting and support",
+};
 
 const TIMING = ["As soon as possible", "In the next 1–3 months", "Later this year", "Just exploring"];
 
@@ -30,6 +42,14 @@ export default function ProjectBrief({
 }) {
   const [state, action, pending] = useActionState(sendBrief, initial);
 
+  // Submitted by hand rather than through the form's action, so a failed send
+  // keeps everything the visitor typed instead of clearing the form.
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    startTransition(() => action(fd));
+  };
+
   useEffect(() => {
     if (state.status === "sent") trackEvent("Brief sent", "generate_lead", { from: source });
   }, [state, source]);
@@ -46,7 +66,7 @@ export default function ProjectBrief({
 
   if (short) {
     return (
-      <form className="brief" action={action}>
+      <form className="brief" onSubmit={submit}>
         <input type="hidden" name="source" value={source} />
         <input type="hidden" name="needs" value={need} />
         <div className="hp" aria-hidden="true">
@@ -98,8 +118,8 @@ export default function ProjectBrief({
     return (
       <div className="brief">
         <p className="form-status" role="status">
-          Thanks, your brief is on its way. We’ll reply by email with questions or a time to talk. If you don’t hear
-          back, write to{" "}
+          Thanks, your brief is on its way. We’ll reply by email within one working day, with questions or a time to
+          talk. If you don’t hear back, write to{" "}
           <a className="text-link" href={`mailto:${COMPANY.email}`}>
             {COMPANY.email}
           </a>
@@ -110,7 +130,7 @@ export default function ProjectBrief({
   }
 
   return (
-    <form className="brief" action={action}>
+    <form className="brief" onSubmit={submit}>
       <input type="hidden" name="source" value={source} />
       <div className="hp" aria-hidden="true">
         <label htmlFor="website">Website</label>
@@ -122,7 +142,7 @@ export default function ProjectBrief({
           <input id="name" name="name" autoComplete="name" required maxLength={120} />
         </div>
         <div className="field">
-          <label htmlFor="email">Work email</label>
+          <label htmlFor="email">Email</label>
           <input id="email" name="email" type="email" autoComplete="email" required maxLength={200} />
         </div>
       </div>
@@ -140,7 +160,7 @@ export default function ProjectBrief({
           {SERVICES.map((s) => (
             <label key={s.slug} className="check">
               <input type="checkbox" name="needs" value={s.short} defaultChecked={preselect.includes(s.slug)} />
-              {s.short}
+              {NEEDS[s.slug] ?? s.short}
             </label>
           ))}
         </div>

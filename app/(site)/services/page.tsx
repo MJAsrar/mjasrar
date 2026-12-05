@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactBand from "@/components/site/ContactBand";
 import { Check } from "@/components/site/Icons";
-import { SERVICE_GROUPS, WORK } from "@/lib/site";
+import EngagementTabs from "@/components/site/EngagementTabs";
+import SectionHead from "@/components/site/SectionHead";
+import { PROCESS, SERVICE_GROUPS, WORK } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -11,19 +13,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-// Running number for each service across both groups.
-const numberOf = (slug: string) => SERVICE_GROUPS.flatMap((g) => g.services).findIndex((s) => s.slug === slug) + 1;
-
 export default function ServicesPage() {
   return (
     <>
       <header className="page-head">
         <div className="wrap">
-          <p className="label">Services</p>
           <h1>What we build, and what you get.</h1>
           <p className="page-lead">
-            We take projects from first conversation to production and keep them running afterwards. Each service lists
-            what you receive, where it’s typically used, and the work behind it.
+            We take projects from first conversation to production and keep them running afterwards. Every project has a
+            fixed price agreed before work starts, and projects start from $300.
           </p>
         </div>
       </header>
@@ -56,9 +54,6 @@ export default function ServicesPage() {
                   const related = WORK.filter((w) => w.services.includes(s.slug));
                   return (
                     <section key={s.slug} id={s.slug} className="svc-detail" aria-labelledby={`${s.slug}-title`}>
-                      <p className="label">
-                        <b>{String(numberOf(s.slug)).padStart(2, "0")}</b>
-                      </p>
                       <h3 id={`${s.slug}-title`}>{s.name}</h3>
                       <p>{s.body}</p>
                       <div className="svc-cols">
@@ -115,6 +110,38 @@ export default function ServicesPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="sec sec-tint" aria-labelledby="engage-title">
+        <div className="wrap">
+          <SectionHead n="" label="" id="engage-title" title="Ways to work with us.">
+            Start with a short sprint, a full project or ongoing support. Projects start from $300.
+          </SectionHead>
+          <EngagementTabs />
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="method-title">
+        <div className="wrap">
+          <SectionHead n="" label="" id="method-title" title="How a project runs.">
+            You see working software early, and nothing goes live until it has been tested on your data.
+          </SectionHead>
+          <ol className="method">
+            {PROCESS.map((p, i) => (
+              <li key={p.title}>
+                <span className="method-dot" aria-hidden="true" />
+                <span className="method-step">Step {i + 1}</span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+                <ul className="tags">
+                  {p.outputs.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -8,6 +8,7 @@ import { Check } from "@/components/site/Icons";
 import ProjectBrief from "@/components/site/ProjectBrief";
 import SectionHead from "@/components/site/SectionHead";
 import Testimonial from "@/components/site/Testimonial";
+import WaFloat from "@/components/site/WaFloat";
 import WhatsAppLink from "@/components/site/WhatsAppLink";
 import { COMPANY, TESTIMONIALS, WORK } from "@/lib/site";
 
@@ -305,7 +306,7 @@ export default function WhatsAppAssistantPage() {
         </div>
       </section>
 
-      <section className="sec band-dark lp-brief" id="brief" aria-labelledby="brief-title" data-theme="dark">
+      <section className="sec sec-tint lp-brief" id="brief" aria-labelledby="brief-title">
         <div className="wrap">
           <SectionHead n="08" label="Start" id="brief-title" title="Tell us about your business.">
             Two minutes is enough. We’ll reply on WhatsApp.
@@ -347,9 +348,7 @@ export default function WhatsAppAssistantPage() {
         </div>
       </section>
 
-      <WhatsAppLink from="whatsapp-float" className="wa-float" label="Chat with us on WhatsApp">
-        <span>Chat with us</span>
-      </WhatsAppLink>
+      <WaFloat from="whatsapp-float" />
     </>
   );
 }

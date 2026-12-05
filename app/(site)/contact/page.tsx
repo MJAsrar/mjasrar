@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BookCall from "@/components/site/BookCall";
 import CopyEmail from "@/components/site/CopyEmail";
 import ProjectBrief from "@/components/site/ProjectBrief";
+import WhatsAppLink from "@/components/site/WhatsAppLink";
 import { COMPANY } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,11 +16,10 @@ export default function ContactPage() {
     <>
       <header className="page-head">
         <div className="wrap">
-          <p className="label">Contact</p>
           <h1>Start a project.</h1>
           <p className="page-lead">
-            Tell us what you want to build or automate. A few sentences is enough; we’ll reply by email with questions or a
-            time to talk.
+            Tell us what you want to build or automate. A few sentences is enough. We reply within one working day, and
+            projects start from $300.
           </p>
         </div>
       </header>
@@ -37,6 +37,19 @@ export default function ContactPage() {
                 </p>
               </div>
             )}
+            <div>
+              <h2 className="label">WhatsApp</h2>
+              <p>Message the team directly. A person replies, not a bot.</p>
+              <p className="aside-cta">
+                <WhatsAppLink
+                  from="contact-page"
+                  className="btn btn-ghost"
+                  text="Hi MJAsrar, I’d like to talk about a project."
+                >
+                  Message us on WhatsApp
+                </WhatsAppLink>
+              </p>
+            </div>
             <div>
               <h2 className="label">Email</h2>
               <a className="big-email u-link" href={`mailto:${COMPANY.email}`}>

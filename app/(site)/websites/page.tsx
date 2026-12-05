@@ -6,9 +6,9 @@ import { Check } from "@/components/site/Icons";
 import ProjectBrief from "@/components/site/ProjectBrief";
 import SectionHead from "@/components/site/SectionHead";
 import SiteMock from "@/components/site/SiteMock";
-import Testimonial from "@/components/site/Testimonial";
+import WaFloat from "@/components/site/WaFloat";
 import WhatsAppLink from "@/components/site/WhatsAppLink";
-import { COMPANY, TESTIMONIALS } from "@/lib/site";
+import { COMPANY } from "@/lib/site";
 
 // Landing page for the small-business website offer, aimed at UAE businesses that have
 // Google reviews but no website. Outreach emails link here; it has no site menu (see SiteHeader).
@@ -20,7 +20,6 @@ export const metadata: Metadata = {
 };
 
 const WA_TEXT = "Hi MJAsrar, I'd like a quote for a website for my business.";
-const testimonial = TESTIMONIALS[0];
 
 const INDUSTRIES = [
   { name: "Clinics and salons", text: "Services, prices and a booking button customers can trust." },
@@ -92,7 +91,7 @@ const QUESTIONS = [
   },
   {
     q: "Can I see examples first?",
-    a: "Every site is designed for the business it belongs to, so we design your homepage first and you approve it before we build the rest.",
+    a: "Our first business websites are being built now, so there isn’t a client gallery yet. You can see the software and 3D work we’ve shipped on our work page, and we design your homepage first so you approve it before we build the rest.",
   },
   {
     q: "Will I be talking to a bot when I contact you?",
@@ -245,7 +244,6 @@ export default function WebsitesPage() {
             MJAsrar builds AI assistants and custom software for businesses. The same team builds your website, and you
             deal directly with the founder.
           </SectionHead>
-          {testimonial && <Testimonial t={testimonial} />}
           <p className="lp-running">
             Want to see the kind of work we do?{" "}
             <Link className="u-link" href="/work">
@@ -276,7 +274,7 @@ export default function WebsitesPage() {
         </div>
       </section>
 
-      <section className="sec band-dark lp-brief" id="brief" aria-labelledby="brief-title" data-theme="dark">
+      <section className="sec sec-tint lp-brief" id="brief" aria-labelledby="brief-title">
         <div className="wrap">
           <SectionHead n="07" label="Start" id="brief-title" title="Tell us about your business.">
             Two minutes is enough. We’ll reply on WhatsApp with questions or a quote.
@@ -326,9 +324,7 @@ export default function WebsitesPage() {
         </div>
       </section>
 
-      <WhatsAppLink from="websites-float" className="wa-float" label="Chat with us on WhatsApp" text={WA_TEXT}>
-        <span>Chat with us</span>
-      </WhatsAppLink>
+      <WaFloat from="websites-float" text={WA_TEXT} />
     </>
   );
 }
