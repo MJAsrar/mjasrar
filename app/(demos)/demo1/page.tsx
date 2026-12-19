@@ -37,13 +37,13 @@ export default function Page() {
               {clinic.rating} from {clinic.reviews} Google reviews
             </a>
             <h1>
-              Your dentist on
+              Finish work,
               <br />
-              PWD Road
+              then fix that&nbsp;tooth
             </h1>
             <p>
-              Get a toothache looked at, have your teeth cleaned or replace a
-              missing tooth. We’re on the first floor of Humayun Arcade.
+              We’re on Main PWD Road, open until 8 pm from Monday to Saturday.
+              Come in for a toothache, a cleaning or a crown.
             </p>
             <div className={s.actions}>
               <a className={s.gold} href={clinic.tel}>

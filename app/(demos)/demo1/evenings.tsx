@@ -20,9 +20,9 @@ export default function Evenings() {
     <div className={s.evening}>
       <div className={s.wrap}>
         <p>
-          <strong>Come in after work</strong>
+          <strong>Evening times</strong>
           <span>
-            {day ? `Check-up times for ${day.date}` : "Checking times"} (sample)
+            Dental check-up{day && `, ${day.date}`} (sample)
           </span>
         </p>
         <div className={s.slots}>
