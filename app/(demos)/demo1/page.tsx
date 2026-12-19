@@ -37,22 +37,22 @@ export default function Page() {
               {clinic.rating} from {clinic.reviews} Google reviews
             </a>
             <h1>
-              Finish work,
+              Love your smile,
               <br />
-              then fix that&nbsp;tooth
+              skip the dread
             </h1>
             <p>
-              We’re on Main PWD Road, open until 8 pm from Monday to Saturday.
-              Come in for a toothache, a cleaning or a crown.
+              A nagging toothache, or a smile you’ve been hiding? Our patients
+              say we explain everything and keep it comfortable.
             </p>
             <div className={s.actions}>
-              <a className={s.gold} href={clinic.tel}>
-                <Icon type="phone" />
-                Call {clinic.phone}
-              </a>
-              <Link className={s.outline} href="/demo1/book">
-                Book a visit
+              <Link className={s.gold} href="/demo1/book">
+                Book your visit
               </Link>
+              <a className={s.outline} href={clinic.tel}>
+                <Icon type="phone" />
+                {clinic.phone}
+              </a>
             </div>
             <p className={s.status}>
               <Icon type="time" size={18} />

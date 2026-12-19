@@ -20,7 +20,7 @@ export default function Evenings() {
     <div className={s.evening}>
       <div className={s.wrap}>
         <p>
-          <strong>Evening times</strong>
+          <strong>Come in after work</strong>
           <span>
             Dental check-up{day && `, ${day.date}`} (sample)
           </span>

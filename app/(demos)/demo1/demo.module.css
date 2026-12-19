@@ -282,7 +282,7 @@
   max-width: 560px;
 }
 .hero h1 {
-  font-size: clamp(44px, 5.6vw, 84px);
+  font-size: clamp(44px, 5.1vw, 74px);
   margin-top: 18px;
 }
 .copy > p {
