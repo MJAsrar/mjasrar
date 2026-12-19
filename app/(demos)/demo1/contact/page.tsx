@@ -12,7 +12,7 @@ export default function Contact() {
             <p>
               Look for Humayun Arcade on Main PWD Road in Block C, then go up to
               the first floor. The Google Maps plus code is{" "}
-              <strong>H49Q+CR Islamabad</strong>.
+              <strong translate="no">H49Q+CR Islamabad</strong>.
             </p>
             <TextLink href="/demo1/first-visit">What to bring</TextLink>
           </div>

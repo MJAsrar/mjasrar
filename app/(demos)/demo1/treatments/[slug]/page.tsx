@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Booking from "../../booking";
-import { clinic, reviewed, treatments } from "../../clinic";
+import { clinic, fee, reviewed, treatments } from "../../clinic";
 import Icon from "../../icons";
 import { Closing, TextLink } from "../../shared";
 import s from "../../demo.module.css";
@@ -38,11 +38,11 @@ export default async function Treatment(props: Props) {
               </div>
               <div>
                 <dt>Allow</dt>
-                <dd>{t.minutes} minutes</dd>
+                <dd>{t.minutes}&nbsp;minutes</dd>
               </div>
               <div>
                 <dt>Sample fee</dt>
-                <dd>Rs {t.price}</dd>
+                <dd>{fee(t.price)}</dd>
               </div>
             </dl>
             <div className={s.actions}>

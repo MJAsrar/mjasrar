@@ -12,10 +12,10 @@ export const metadata = {
     "Dental clinic on Main PWD Road, Islamabad. Open Monday to Saturday, 2 pm to 8 pm.",
   robots: { index: false, follow: false },
 };
-export const viewport = { themeColor: "#102f34" };
+export const viewport = { themeColor: "#102f34", viewportFit: "cover" as const };
 function Logo() {
   return (
-    <Link href="/demo1" className={s.logo}>
+    <Link href="/demo1" className={s.logo} translate="no">
       Prestige
       <span>
         Dental

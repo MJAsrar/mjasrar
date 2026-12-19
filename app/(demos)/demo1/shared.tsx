@@ -13,11 +13,11 @@ const faq = [
   ],
   [
     "Can I come in after work?",
-    "Yes. The clinic is open until 8 pm from Monday to Saturday. Call ahead to check that an evening time is free.",
+    "Yes. The clinic is open until 8\u00a0pm from Monday to Saturday. Call ahead to check that an evening time is free.",
   ],
   [
     "Is the clinic open on Sunday?",
-    "No. It opens again on Monday at 2 pm.",
+    "No. It opens again on Monday at 2\u00a0pm.",
   ],
   [
     "What does the fee cover?",

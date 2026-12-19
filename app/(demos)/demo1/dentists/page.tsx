@@ -9,7 +9,7 @@ export default function Page() {
       <section className={s.wrap}>
         <div className={s.grid}>
           <div className={s.lead}>
-            <h1>{clinic.dentist}</h1>
+            <h1 translate="no">{clinic.dentist}</h1>
             <p>
               Patients name {clinic.dentist} in their Google reviews for the
               treatments below, and mention clear explanations and a comfortable

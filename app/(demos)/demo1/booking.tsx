@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { availability, clinic, evening, groups, treatments } from "./clinic";
+import { availability, clinic, evening, fee, groups, treatments } from "./clinic";
 import Icon from "./icons";
 import s from "./demo.module.css";
 type Step = "chat" | "times" | "review" | "done" | "staff";
@@ -32,6 +32,8 @@ export default function Booking({
   const [step, setStep] = useState<Step>("times");
   const [time, setTime] = useState("");
   const [language, setLanguage] = useState<"" | keyof typeof messages>("");
+  const [answer, setAnswer] = useState<"" | "confirm" | "suggest">("");
+  const query = useRef("");
   const treatment = treatments[service];
   const roman = language === "ur";
   // The chat asks about evenings, so it only offers evening times.
@@ -43,11 +45,24 @@ export default function Booking({
     ["Evening", openings.filter((t) => evening.includes(t))],
   ] as const;
 
+  // The booking page keeps its choices in the URL, so refresh, Back and shared
+  // links return to the same place. Dialogs leave the URL alone.
+  function remember(pick: { service: number; day: number; time?: string }, push = false) {
+    if (!inline) return;
+    const params = new URLSearchParams({
+      treatment: treatments[pick.service].slug,
+      day: days[pick.day].key,
+    });
+    if (pick.time) params.set("time", pick.time.replace(/\s/g, ""));
+    query.current = "?" + params;
+    window.history[push ? "pushState" : "replaceState"](null, "", query.current);
+  }
   function start(useSlot = false) {
     const list = availability();
     setDays(list);
     setService(index);
     setLanguage("");
+    setAnswer("");
     const match =
       useSlot && slot
         ? list.findIndex(
@@ -76,12 +91,38 @@ export default function Booking({
   }, [step]);
   useEffect(() => {
     if (!inline) return;
-    const frame = requestAnimationFrame(() => {
+    const restore = () => {
       const list = availability();
+      const params = new URLSearchParams(window.location.search);
+      const asked = list.findIndex(
+        (d) => d.key === params.get("day") && d.slots.length > 0,
+      );
+      const slot = list[asked]?.slots.find(
+        (t) => t.replace(/\s/g, "") === params.get("time"),
+      );
+      const chosen = treatments.findIndex(
+        (t) => t.slug === params.get("treatment"),
+      );
+      query.current = window.location.search;
       setDays(list);
-      setDay(list.findIndex((d) => d.slots.length > 0));
-    });
-    return () => cancelAnimationFrame(frame);
+      setDay(asked < 0 ? list.findIndex((d) => d.slots.length > 0) : asked);
+      setService(Math.max(chosen, 0));
+      setTime(slot ?? "");
+      setAnswer("");
+      setStep(slot ? "review" : "times");
+    };
+    const onBack = () => {
+      // Jumping to an anchor also fires popstate. Only react to new choices.
+      if (window.location.search === query.current) return;
+      moved.current = true;
+      restore();
+    };
+    const frame = requestAnimationFrame(restore);
+    window.addEventListener("popstate", onBack);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", onBack);
+    };
   }, [inline]);
 
   const summary = (
@@ -98,11 +139,11 @@ export default function Booking({
       </div>
       <div>
         <dt>Allow</dt>
-        <dd>{treatment.minutes} minutes</dd>
+        <dd>{treatment.minutes}&nbsp;minutes</dd>
       </div>
       <div>
         <dt>Sample fee</dt>
-        <dd>Rs {treatment.price}</dd>
+        <dd>{fee(treatment.price)}</dd>
       </div>
     </dl>
   );
@@ -116,6 +157,7 @@ export default function Booking({
             <button
               className={s.reply}
               key={lang}
+              lang={lang === "ur" ? "ur-Latn" : undefined}
               onClick={() => {
                 setLanguage(lang);
                 setDay(days.findIndex((d, i) => i > 0 && d.slots.length > 0));
@@ -142,7 +184,7 @@ export default function Booking({
       {step === "times" && days.length > 0 && (
         <>
           {language && (
-            <div className={s.thread}>
+            <div className={s.thread} lang={roman ? "ur-Latn" : undefined}>
               <p className={s.sent}>{messages[language]}</p>
               <p className={s.received}>
                 {days[1].closed
@@ -159,8 +201,13 @@ export default function Booking({
           <label className={s.field}>
             Treatment
             <select
+              name="treatment"
+              autoComplete="off"
               value={service}
-              onChange={(e) => setService(+e.target.value)}
+              onChange={(e) => {
+                setService(+e.target.value);
+                remember({ service: +e.target.value, day });
+              }}
             >
               {groups.map((group) => (
                 <optgroup key={group} label={group}>
@@ -177,7 +224,7 @@ export default function Booking({
             </select>
           </label>
           <p className={s.note}>
-            {treatment.minutes} minutes, Rs {treatment.price} (sample fee)
+            {treatment.minutes}&nbsp;minutes, {fee(treatment.price)} (sample fee)
           </p>
           <fieldset className={s.field}>
             <legend>Day (closed Sundays)</legend>
@@ -188,7 +235,10 @@ export default function Booking({
                   aria-pressed={i === day}
                   aria-label={d.date + (d.slots.length ? "" : ", no times")}
                   disabled={!d.slots.length}
-                  onClick={() => setDay(i)}
+                  onClick={() => {
+                    setDay(i);
+                    remember({ service, day: i });
+                  }}
                 >
                   <span>{d.label}</span>
                   <b>{d.number}</b>
@@ -209,6 +259,7 @@ export default function Booking({
                         onClick={() => {
                           setTime(t);
                           go("review");
+                          remember({ service, day, time: t }, true);
                         }}
                       >
                         {t}
@@ -227,7 +278,13 @@ export default function Booking({
           <button className={s.primary} onClick={() => go("done")}>
             Request this time
           </button>
-          <button className={s.textButton} onClick={() => go("times")}>
+          <button
+            className={s.textButton}
+            onClick={() => {
+              go("times");
+              remember({ service, day }, true);
+            }}
+          >
             Change treatment or time
           </button>
         </>
@@ -241,10 +298,26 @@ export default function Booking({
               <span>Ayesha, sample patient</span>
             </p>
             {summary}
-            <div aria-hidden="true">
-              <span>Confirm</span>
-              <span>Suggest another time</span>
+            <div>
+              <button
+                aria-pressed={answer === "confirm"}
+                onClick={() => setAnswer("confirm")}
+              >
+                Confirm
+              </button>
+              <button
+                aria-pressed={answer === "suggest"}
+                onClick={() => setAnswer("suggest")}
+              >
+                Suggest another time
+              </button>
             </div>
+            <p className={s.answer} role="status">
+              {answer === "confirm" &&
+                `Ayesha would get a message confirming ${days[day]?.date}, ${time}.`}
+              {answer === "suggest" &&
+                "Ayesha would get a message asking for another time."}
+            </p>
           </div>
           <p className={s.note}>
             This is a demo. No appointment was booked or sent. To book for real,
@@ -262,6 +335,10 @@ export default function Booking({
           onClick={() => {
             moved.current = true;
             start();
+            if (inline) {
+              query.current = "";
+              window.history.replaceState(null, "", window.location.pathname);
+            }
           }}
         >
           Start over

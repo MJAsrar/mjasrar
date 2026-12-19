@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Booking from "../booking";
-import { groups, treatments } from "../clinic";
+import { fee, groups, treatments } from "../clinic";
 import { Closing } from "../shared";
 import s from "../demo.module.css";
 export const metadata = { title: "Treatment fees" };
@@ -23,8 +23,8 @@ export default function Fees() {
                 t.group === group && (
                   <div key={t.slug}>
                     <Link href={"/demo1/treatments/" + t.slug}>{t.name}</Link>
-                    <span>{t.minutes} min</span>
-                    <strong>Rs {t.price}</strong>
+                    <span>{t.minutes}&nbsp;min</span>
+                    <strong>{fee(t.price)}</strong>
                     <Booking index={i} variant="slot">
                       Choose a time
                     </Booking>
