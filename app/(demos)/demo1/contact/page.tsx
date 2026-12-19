@@ -1,24 +1,20 @@
-import { Location } from "../shared";
-import Link from "next/link";
+import { Location, TextLink } from "../shared";
 import s from "../demo.module.css";
 export const metadata = { title: "Directions and opening hours" };
 export default function Contact() {
   return (
     <>
-      <h1 className={s.sr}>Directions and opening hours</h1>
-      <Location />
+      <Location page />
       <section className={s.wrap}>
         <div className={s.grid}>
           <h2>Finding the entrance</h2>
           <div>
             <p>
-              Look for Humayun Arcade on Main PWD Road in Block C. Prestige
-              Dental Services is on the first floor. The Google Maps plus code
-              is <strong>H49Q+CR Islamabad</strong>.
+              Look for Humayun Arcade on Main PWD Road in Block C, then go up to
+              the first floor. The Google Maps plus code is{" "}
+              <strong>H49Q+CR Islamabad</strong>.
             </p>
-            <Link className={s.textLink} href="/demo1/first-visit">
-              What to bring →
-            </Link>
+            <TextLink href="/demo1/first-visit">What to bring</TextLink>
           </div>
         </div>
       </section>

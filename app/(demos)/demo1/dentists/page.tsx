@@ -1,37 +1,47 @@
-import Link from "next/link";
-import { Dentists } from "../shared";
+import { clinic } from "../clinic";
+import { Closing, Reviewed, ReviewLink } from "../shared";
 import s from "../demo.module.css";
-export const metadata = { title: "Our dentists" };
-const profile = [
-  ["Name and role", "Who the dentist is and the treatments they focus on."],
-  ["Qualifications", "Degrees, training and years in practice."],
-  ["PMDC registration", "A number patients can check for themselves."],
-  ["Days at the clinic", "So patients can book with the dentist they prefer."],
-];
+export const metadata = { title: clinic.dentist };
+const pending = ["Qualifications", "PMDC registration", "Experience", "Languages"];
 export default function Page() {
   return (
     <>
-      <Dentists page />
+      <section className={s.wrap}>
+        <div className={s.grid}>
+          <div className={s.lead}>
+            <h1>{clinic.dentist}</h1>
+            <p>
+              Patients name {clinic.dentist} in their Google reviews for the
+              treatments below, and mention clear explanations and a comfortable
+              visit.
+            </p>
+            <Reviewed />
+            <ReviewLink />
+          </div>
+          <div className={s.portrait}>
+            <p>{clinic.dentist}’s photo goes here</p>
+          </div>
+        </div>
+      </section>
       <div className={s.tint}>
         <section className={s.wrap}>
           <div className={s.grid}>
             <div>
-              <h2>What each profile will show</h2>
-              <Link className={s.textLink} href="/demo1/book">
-                Book a visit →
-              </Link>
+              <h2>To add with the clinic</h2>
+              <p>
+                These details come from the dentist, so they’ve been left blank
+                in this concept.
+              </p>
             </div>
-            <dl className={s.profile}>
-              {profile.map(([title, text]) => (
-                <div key={title}>
-                  <dt>{title}</dt>
-                  <dd>{text}</dd>
-                </div>
+            <ul className={s.list}>
+              {pending.map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </dl>
+            </ul>
           </div>
         </section>
       </div>
+      <Closing />
     </>
   );
 }

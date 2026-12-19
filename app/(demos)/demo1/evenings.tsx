@@ -5,10 +5,7 @@ import { availability, evening } from "./clinic";
 import s from "./demo.module.css";
 function nextEvening() {
   return availability()
-    .map((d) => ({
-      ...d,
-      slots: d.slots.filter((t) => evening.includes(t)),
-    }))
+    .map((d) => ({ ...d, slots: d.slots.filter((t) => evening.includes(t)) }))
     .find((d) => d.slots.length);
 }
 export default function Evenings() {
@@ -22,19 +19,24 @@ export default function Evenings() {
   return (
     <div className={s.evening}>
       <div className={s.wrap}>
-        <div>
-          <strong>Evening check-ups</strong>
-          <span>Sample times · Islamabad</span>
-        </div>
-        <b>{day?.date ?? "Checking times…"}</b>
+        <p>
+          <strong>Come in after work</strong>
+          <span>
+            {day ? `Check-up times for ${day.date}` : "Checking times"} (sample)
+          </span>
+        </p>
         <div className={s.slots}>
-          {day?.slots.map((time) => (
-            <Booking index={0} key={time} slot={{ time, date: day.date }}>
+          {(day?.slots ?? evening).map((time) => (
+            <Booking
+              key={time}
+              variant="slot"
+              slot={day && { time, date: day.date }}
+            >
               {time}
             </Booking>
           ))}
         </div>
-        <Booking index={0}>All dates ↗</Booking>
+        <Booking variant="link">See all times</Booking>
       </div>
     </div>
   );

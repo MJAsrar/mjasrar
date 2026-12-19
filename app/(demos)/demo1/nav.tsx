@@ -8,7 +8,7 @@ export default function Navigation() {
       {[
         ["treatments", "Treatments"],
         ["pricing", "Fees"],
-        ["dentists", "Dentists"],
+        ["dentists", "Dentist"],
         ["first-visit", "First visit"],
         ["contact", "Find us"],
       ].map(([slug, title]) => (

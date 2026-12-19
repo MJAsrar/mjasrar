@@ -1,24 +1,34 @@
-import Link from "next/link";
 import Booking from "../booking";
+import { clinic } from "../clinic";
+import Icon from "../icons";
 import s from "../demo.module.css";
 export const metadata = { title: "Book a visit" };
 export default function Book() {
   return (
-    <section className={s.wrap}>
+    <section className={s.wrap + " " + s.bookPage}>
       <div className={s.grid}>
         <div className={s.lead}>
-          <small>Prestige Dental Services</small>
           <h1>Book a visit</h1>
           <p>
-            Choose a consultation and a time in Islamabad. You can review the
-            fee and change your selection before the final step.
+            Choose a treatment and a time. You can check everything before you
+            send the request.
           </p>
-          <Link className={s.textLink} href="/demo1/contact">
-            Main PWD Road ↗
-          </Link>
+          <ul className={s.facts}>
+            <li>
+              <Icon type="pin" />
+              <span>1st Floor, Humayun Arcade, Main PWD Road</span>
+            </li>
+            <li>
+              <Icon type="time" />
+              <span>{clinic.hours}</span>
+            </li>
+            <li>
+              <Icon type="phone" />
+              <a href={clinic.tel}>{clinic.phone}</a>
+            </li>
+          </ul>
           <p className={s.note}>
-            Booking preview only. Times and fees are examples. No personal
-            details are collected and no appointment is sent.
+            Booking demo with sample times and fees. Nothing is sent.
           </p>
         </div>
         <Booking inline />

@@ -1,3 +1,19 @@
+// Checked against the clinic's Google listing and reviews on 20 Dec 2026.
+export const clinic = {
+  phone: "0324 4060777",
+  tel: "tel:+923244060777",
+  hours: "Monday to Saturday, 2 pm to 8 pm",
+  rating: "4.9",
+  reviews: 13,
+  // Reviewers spell the name Sonera and Sunaira. Confirm before launch.
+  dentist: "Dr. Sonera",
+  listing:
+    "https://www.google.com/maps/search/?api=1&query=Prestige+Dental+Services&query_place_id=ChIJ45VdTRjt3zgRHuesgs5GdlQ",
+  directions:
+    "https://www.google.com/maps/dir/?api=1&destination=33.5685077%2C73.1396136&destination_place_id=ChIJ45VdTRjt3zgRHuesgs5GdlQ",
+};
+// Treatments patients mention in their Google reviews.
+export const reviewed = ["cleaning", "root-canal", "crowns", "extraction"];
 // Sample treatments, fees and times. Replace with the clinic's own before launch.
 export const treatments = [
   {
@@ -74,9 +90,30 @@ export const treatments = [
     intro: "A crown covers a tooth that has cracked, worn down or had a root canal. A bridge uses the teeth on either side to fill a gap.",
     steps: ["Your dentist checks whether the tooth can support a crown.", "You compare materials, such as zirconia and porcelain fused to metal.", "You get a treatment plan covering the number of visits and the full cost."],
     questions: ["Which material suits this tooth?", "Will I have a temporary crown while I wait?", "What happens if the crown comes loose?"],
-    name: "Crown and bridge consultation",
+    name: "Crowns and bridges",
     price: "2,500",
     minutes: 30,
+  },
+  {
+    slug: "extraction",
+    group: "Repair and replace",
+    reason: "I may need a tooth removed",
+    image: "consult",
+    heading: "Having a tooth removed",
+    intro: "Removing a tooth is usually the last option, after a filling, root canal or crown has been ruled out. Ask what you can do about the gap before you decide.",
+    steps: [
+      "Your dentist examines the tooth and may take an X-ray of the roots.",
+      "The area is numbed. You should feel pressure, but tell your dentist if you feel pain.",
+      "You bite on gauze to stop the bleeding and get written aftercare instructions.",
+    ],
+    questions: [
+      "Can this tooth still be saved?",
+      "What should I avoid doing for the next few days?",
+      "What are my options for filling the gap?",
+    ],
+    name: "Tooth extraction",
+    price: "4,000",
+    minutes: 45,
   },
   {
     slug: "implants",
@@ -119,29 +156,44 @@ export const treatments = [
   },
 ];
 export const groups = [...new Set(treatments.map((t) => t.group))];
-export const evening = ["5 pm", "6 pm", "7 pm", "8 pm"];
-export const schedule = "Opens 2 pm Monday · Closed Sunday";
-export function availability(now = new Date()) {
-  const local = new Date(
+export const evening = ["5 pm", "6 pm", "7 pm"];
+const OPENS = 14;
+const CLOSES = 20;
+function islamabad(now: Date) {
+  return new Date(
     now
       .toLocaleString("sv-SE", { timeZone: "Asia/Karachi" })
       .replace(" ", "T") + "Z",
   );
-  return Array.from({ length: 8 }, (_, i) => {
+}
+export function openStatus(now = new Date()) {
+  const local = islamabad(now);
+  const day = local.getUTCDay();
+  const hour = local.getUTCHours();
+  if (day !== 0 && hour >= OPENS && hour < CLOSES) return "Open now until 8 pm";
+  if (day !== 0 && hour < OPENS) return "Opens today at 2 pm";
+  return day === 6 ? "Opens Monday at 2 pm" : "Opens tomorrow at 2 pm";
+}
+export function availability(now = new Date()) {
+  const local = islamabad(now);
+  return Array.from({ length: 7 }, (_, i) => {
     const d = new Date(local);
     d.setUTCDate(local.getUTCDate() + i);
-    const date = d.toLocaleDateString("en-GB", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      timeZone: "UTC",
-    });
+    const part = (options: Intl.DateTimeFormatOptions) =>
+      d.toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
     const closed = d.getUTCDay() === 0;
     const slots = closed
       ? []
-      : [14, 15, 16, 17, 18, 19, 20]
+      : Array.from({ length: CLOSES - OPENS }, (_, n) => OPENS + n)
           .filter((h) => i > 0 || h > local.getUTCHours())
           .map((h) => h - 12 + " pm");
-    return { date, slots, closed };
+    return {
+      date: part({ weekday: "short", day: "numeric", month: "short" }),
+      label: i === 0 ? "Today" : part({ weekday: "short" }),
+      number: part({ day: "numeric" }),
+      month: part({ month: "short" }),
+      slots,
+      closed,
+    };
   });
 }
