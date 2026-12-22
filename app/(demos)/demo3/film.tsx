@@ -28,7 +28,9 @@ export default function Film({ children }: { children: React.ReactNode }) {
         connection?: { saveData?: boolean; effectiveType?: string };
       }
     ).connection;
-    if (link?.saveData || /2g|3g/.test(link?.effectiveType ?? "")) {
+    // Not 3g: browsers often guess it for good connections on a first visit, and
+    // the film starts with a few pictures and fills in anyway.
+    if (link?.saveData || /2g/.test(link?.effectiveType ?? "")) {
       el.dataset.stills = "";
       return;
     }
