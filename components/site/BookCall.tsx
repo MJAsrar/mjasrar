@@ -12,7 +12,7 @@ export default function BookCall({
 }: {
   className?: string;
   from: string;
-  children?: string;
+  children?: React.ReactNode;
 }) {
   if (!COMPANY.booking) return null;
   return (

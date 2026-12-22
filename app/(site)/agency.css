@@ -1,0 +1,152 @@
+/* Meridian applies only to company pages. The two offer pages keep their own header and palette. */
+body.studio:has(> .agency-header) {
+  --s-bg: #fafbff;
+  --s-accent: #4053ed;
+  --s-ink: #0c0d12;
+  --s-ink-2: #555968;
+  --s-line: #dcdfe9;
+  --s-edge: clamp(26px, 6.15vw, 125px);
+  --max: calc(1760px - 2 * var(--s-edge));
+}
+[data-theme="dark"] body.studio:has(> .agency-header) {
+  --s-bg: #090d20;
+  --s-ink: #fafbff;
+  --s-ink-2: #bcc1d3;
+  --s-line: #313853;
+  --s-panel: #10162b;
+  --s-panel-2: #1b233d;
+  --s-accent: #94a4ff;
+}
+body.studio:has(dialog[open]) {
+  overflow: hidden;
+}
+html:has(.agency-header) {
+  scroll-padding-top: 22px;
+}
+.studio:has(.agency-header) .page-head {
+  padding-block: clamp(56px, 5.5vw, 100px) clamp(56px, 6vw, 112px);
+}
+.studio:has(.agency-header) .page-head h1 {
+  font-weight: 555;
+  letter-spacing: -0.065em;
+  max-width: 20ch;
+}
+.studio:has(.agency-header) .page-head h1 span {
+  color: var(--s-accent);
+}
+.studio:has(.agency-header) .page-lead {
+  letter-spacing: -0.022em;
+  font-size: clamp(18px, 1.42vw, 25px);
+  max-width: 32em;
+  line-height: 1.48;
+}
+.studio:has(.agency-header) .page-head .wrap {
+  position: relative;
+}
+.studio:has(.agency-header) .work-group-title {
+  font-size: clamp(32px, 3.6vw, 56px);
+  font-weight: 540;
+  letter-spacing: -0.055em;
+  margin-bottom: 30px;
+  line-height: 1.05;
+}
+.studio:has(.agency-header) .st-wrap {
+  max-width: 1760px;
+}
+.studio:has(.agency-header) .st-btn,
+.studio:has(.agency-header) .btn {
+  border-radius: 999px;
+}
+.studio:has(.agency-header) .svc-detail {
+  scroll-margin-top: 0;
+}
+.studio:has(.agency-header) .svc-index {
+  top: 32px;
+}
+.studio:has(.agency-header) .brief button[type="submit"] {
+  background: var(--s-accent);
+  color: var(--s-bg);
+  border-color: transparent;
+}
+.studio:has(.agency-header) .brief button[type="submit"]:hover {
+  background: var(--s-ink);
+}
+@media (max-width: 1080px) {
+  body.studio:has(> .agency-header) {
+    --s-edge: 4.3vw;
+  }
+}
+@media (max-width: 800px) {
+  body.studio:has(> .agency-header) {
+    --s-edge: 5.7vw;
+  }
+}
+
+.studio:has(.agency-header) .page-head + .sec {
+  padding-top: clamp(48px, 5vw, 84px);
+}
+.studio:has(.agency-header) .work-grid {
+  align-items: start;
+  gap: clamp(40px, 4vw, 64px) 2vw;
+}
+.studio:has(.agency-header) .work-card .cover {
+  aspect-ratio: 1.22;
+  border-radius: 6px;
+}
+.studio:has(.agency-header) .work-card h3 {
+  font-weight: 540;
+}
+.work-concept {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+}
+.work-concept h3 {
+  font-size: clamp(28px, 3vw, 46px);
+  font-weight: 540;
+  letter-spacing: -0.045em;
+  margin: 14px 0;
+}
+.work-concept p:not(.label) {
+  font-size: clamp(17px, 1.3vw, 20px);
+  color: var(--s-ink-2);
+  max-width: 30em;
+}
+.work-concept .st-link {
+  margin-top: 24px;
+}
+.work-concept:hover .st-link {
+  color: var(--s-accent);
+}
+@media (min-width: 1000px) {
+  .studio:has(.agency-header) .work-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio:has(.agency-header) .work-card .cover {
+    padding: 1.6vw;
+  }
+  .studio:has(.agency-header) .work-card .cover-figure {
+    font-size: clamp(38px, 3.6vw, 60px);
+  }
+  .studio:has(.agency-header) .page-head .wrap:has(> h1:first-child) {
+    display: grid;
+    grid-template-columns: 1fr 0.82fr;
+    align-items: center;
+    gap: 6vw;
+  }
+  .studio:has(.agency-header) .page-head .wrap h1:first-child {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 999px) {
+  .studio:has(.agency-header) .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .studio:has(.agency-header) .work-grid,
+  .work-concept {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -9,7 +9,7 @@ import { PROCESS, SERVICE_GROUPS, WORK } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "AI agents, WhatsApp chatbots, document search (RAG), voice AI, computer vision, web applications, offline-first desktop software, and hosting and support.",
+    "Explore MJAsrar’s website design, custom web and desktop software, AI automation, integrations and cloud services.",
   alternates: { canonical: "/services" },
 };
 
@@ -18,10 +18,9 @@ export default function ServicesPage() {
     <>
       <header className="page-head">
         <div className="wrap">
-          <h1>What we build, and what you get.</h1>
+          <h1>What we <span>build.</span></h1>
           <p className="page-lead">
-            We take projects from first conversation to production and keep them running afterwards. Every project has a
-            fixed price agreed before work starts, and projects start from $300.
+            We design websites, develop custom software and automate everyday work. Our team stays on for support after launch. Projects start from $300, with a fixed price agreed before work begins.
           </p>
         </div>
       </header>
@@ -45,7 +44,7 @@ export default function ServicesPage() {
 
           <div>
             {SERVICE_GROUPS.map((g) => (
-              <div className="svc-group" key={g.name}>
+              <div className="svc-group" key={g.name} id={g.id}>
                 <div className="svc-group-head">
                   <h2>{g.name}</h2>
                   <p>{g.intro}</p>
@@ -125,7 +124,7 @@ export default function ServicesPage() {
       <section className="sec" aria-labelledby="method-title">
         <div className="wrap">
           <SectionHead n="" label="" id="method-title" title="How a project runs.">
-            You see working software early, and nothing goes live until it has been tested on your data.
+            Try a working prototype early and review the finished project with us before launch.
           </SectionHead>
           <ol className="method">
             {PROCESS.map((p, i) => (

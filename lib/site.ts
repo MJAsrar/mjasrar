@@ -15,7 +15,7 @@ export const COMPANY = {
   // Paste a Cal.com or Calendly link here and every "Book a call" button appears.
   booking: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3yZuIhVVnwJsxfOwksCQ2t9NXeiuxoBl2CyLJBoy6qPD_Ywbk56BtITo_DaliUxxGJHY2-hucb",
   description:
-    "MJAsrar builds AI agents, WhatsApp sales assistants, voice AI, document search and custom software for businesses worldwide. Based in Islamabad, working remotely across time zones.",
+    "MJAsrar is a technology agency in Islamabad. We design websites, build custom software and automate everyday work for businesses around the world.",
   // WhatsApp number in international format, digits only. A person answers it, not a bot.
   whatsapp: "923392220951",
 };
@@ -36,7 +36,6 @@ export const NAV = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ];
 
 // The company's own social accounts (the founder's are below).
@@ -64,8 +63,66 @@ export type Service = {
   stack: string[];
 };
 
-export const SERVICE_GROUPS: { name: string; intro: string; services: Service[] }[] = [
+export const SERVICE_GROUPS: { id: string; name: string; intro: string; services: Service[] }[] = [
   {
+    id: "software",
+    name: "Websites & software",
+    intro: "From the website your customers visit to the software your team uses behind the scenes.",
+    services: [
+      {
+        slug: "web",
+        name: "Websites & web applications",
+        short: "Websites & apps",
+        summary: "Business websites, booking flows, customer portals, dashboards and SaaS products.",
+        body: "We build sites that help customers understand your services, book appointments and get in touch. For more complex workflows, we design and develop portals and web applications around the way your team works.",
+        deliverables: [
+          "Mobile-friendly pages, search metadata and enquiry forms",
+          "Product design and clickable prototypes",
+          "Front ends in React and Next.js",
+          "APIs and back ends in FastAPI or Node.js",
+          "Admin panels, roles and permissions",
+        ],
+        examples: ["Business websites and appointment booking", "Customer and partner portals", "Operations dashboards", "SaaS products and MVPs", "Browser extensions"],
+        stack: ["Next.js", "React", "TypeScript", "FastAPI", "PostgreSQL", "MongoDB"],
+      },
+      {
+        slug: "offline",
+        name: "Desktop and offline-first software",
+        short: "Desktop & offline",
+        summary: "Point-of-sale, field and secure desktop systems that keep working without internet and sync when they can.",
+        body: "Internet and power aren’t guaranteed, and some data should never touch a network. We build desktop software that works fully offline, keeps data encrypted on the device, and syncs safely when a connection is available.",
+        deliverables: [
+          "Windows desktop apps on Electron or Tauri",
+          "Local SQLite storage with cloud sync and conflict handling",
+          "Encrypted storage, PIN access and audit logs",
+          "Automatic updates, plus local and offsite backups",
+        ],
+        examples: ["Point of sale and inventory", "Secure case and records management", "Field data collection", "Back-office tools for branches"],
+        stack: ["Electron", "Tauri", "Rust", "SQLite", "Supabase"],
+      },
+      {
+        slug: "cloud",
+        name: "Deployment, hosting and support",
+        short: "Hosting & support",
+        summary: "We put systems into production, keep running costs low, and stay on to monitor, fix and improve them.",
+        body: "Launch is the start. We deploy on infrastructure sized for your traffic, set up monitoring and backups, and offer monthly support so the system keeps up with your business.",
+        deliverables: [
+          "Deployment on Vercel, Railway, Google Cloud or your own servers",
+          "Monitoring, alerts and backups",
+          "Cost reviews for hosting and model usage",
+          "Monthly support and improvement retainers",
+        ],
+        examples: [
+          "Moving off expensive subscriptions to a system you own",
+          "Taking over and stabilising an existing system",
+          "Ongoing improvements after launch",
+        ],
+        stack: ["Docker", "Vercel", "Railway", "GCP Cloud Run", "Supabase"],
+      },
+    ],
+  },
+  {
+    id: "ai",
     name: "AI systems",
     intro: "Models that answer, decide and act, connected to the tools and data you already have.",
     services: [
@@ -167,61 +224,6 @@ export const SERVICE_GROUPS: { name: string; intro: string; services: Service[] 
         ],
         examples: ["Sports and video analytics", "Visual inspection and counting", "Slide capture from recorded meetings", "Scanned form digitisation"],
         stack: ["Python", "Docker", "GCP Cloud Run"],
-      },
-    ],
-  },
-  {
-    name: "Software",
-    intro: "The applications around the AI, and the ones that need none: built, deployed and looked after.",
-    services: [
-      {
-        slug: "web",
-        name: "Web applications",
-        short: "Web apps",
-        summary: "Customer portals, internal tools, dashboards and SaaS products, designed and built end to end.",
-        body: "We design and build web software from database to interface. The people who design it also build it, so nothing gets lost in a handover.",
-        deliverables: [
-          "Product design and clickable prototypes",
-          "Front ends in React and Next.js",
-          "APIs and back ends in FastAPI or Node.js",
-          "Admin panels, roles and permissions",
-        ],
-        examples: ["Customer and partner portals", "Operations dashboards", "SaaS products and MVPs", "Browser extensions"],
-        stack: ["Next.js", "React", "TypeScript", "FastAPI", "PostgreSQL", "MongoDB"],
-      },
-      {
-        slug: "offline",
-        name: "Desktop and offline-first software",
-        short: "Desktop & offline",
-        summary: "Point-of-sale, field and secure desktop systems that keep working without internet and sync when they can.",
-        body: "Internet and power aren’t guaranteed, and some data should never touch a network. We build desktop software that works fully offline, keeps data encrypted on the device, and syncs safely when a connection is available.",
-        deliverables: [
-          "Windows desktop apps on Electron or Tauri",
-          "Local SQLite storage with cloud sync and conflict handling",
-          "Encrypted storage, PIN access and audit logs",
-          "Automatic updates, plus local and offsite backups",
-        ],
-        examples: ["Point of sale and inventory", "Secure case and records management", "Field data collection", "Back-office tools for branches"],
-        stack: ["Electron", "Tauri", "Rust", "SQLite", "Supabase"],
-      },
-      {
-        slug: "cloud",
-        name: "Deployment, hosting and support",
-        short: "Hosting & support",
-        summary: "We put systems into production, keep running costs low, and stay on to monitor, fix and improve them.",
-        body: "Launch is the start. We deploy on infrastructure sized for your traffic, set up monitoring and backups, and offer monthly support so the system keeps up with your business.",
-        deliverables: [
-          "Deployment on Vercel, Railway, Google Cloud or your own servers",
-          "Monitoring, alerts and backups",
-          "Cost reviews for hosting and model usage",
-          "Monthly support and improvement retainers",
-        ],
-        examples: [
-          "Moving off expensive subscriptions to a system you own",
-          "Taking over and stabilising an existing system",
-          "Ongoing improvements after launch",
-        ],
-        stack: ["Docker", "Vercel", "Railway", "GCP Cloud Run", "Supabase"],
       },
     ],
   },
@@ -366,9 +368,9 @@ export const WORK: CaseStudy[] = [
   {
     slug: "cowriteia",
     kind: "product",
-    short: "CoWriteIA",
+    short: "CoWrite.ai",
     status: "Live",
-    title: "CoWriteIA, a writing environment for novelists",
+    title: "CoWrite.ai, a writing environment for novelists",
     client: "Our own product",
     sector: "Knowledge and multi-agent AI",
     place: "Web",
@@ -386,6 +388,21 @@ export const WORK: CaseStudy[] = [
     url: "https://cwrite-rho.vercel.app",
   },
 ];
+
+export const PROJECT_SOURCES = ["header", "home-hero", "footer"] as const;
+
+type ProductSummary = { icon: "bubble" | "cube" | "pen"; description: string };
+export type ProductLink = ProductSummary & { slug: string; name: string; url: string };
+const productSummaries: Record<string, ProductSummary> = {
+  recepza: { icon: "bubble", description: "WhatsApp receptionist for clinics" },
+  autopsy: { icon: "cube", description: "Explore how cars work in 3D" },
+  cowriteia: { icon: "pen", description: "Writing workspace for novelists" },
+};
+export const PRODUCT_LINKS: ProductLink[] = WORK.flatMap(w =>
+  w.kind === "product" && w.url && productSummaries[w.slug]
+    ? [{ slug: w.slug, name: w.short, url: w.url, ...productSummaries[w.slug] }]
+    : []
+);
 
 export const PROCESS = [
   {
@@ -509,20 +526,20 @@ export const STACK = [
 
 export const PRINCIPLES = [
   {
-    title: "Measure before launch",
-    text: "AI systems get a test set of real questions and an accuracy number before anyone relies on them.",
+    title: "Agree on a clear scope",
+    text: "You get a written plan with deliverables, a timeline and a fixed price before we start.",
   },
   {
-    title: "Keep a person in the loop",
-    text: "When a model isn’t sure, it hands over instead of guessing, and sensitive actions wait for approval.",
+    title: "Show working software early",
+    text: "We put a prototype in your hands early so you can try it and steer the next round of work.",
   },
   {
     title: "Keep running costs low",
-    text: "We choose models and hosting for your volume, not for a demo. One client went from $80 a month to under $5.",
+    text: "We estimate ongoing costs, choose hosting for your expected traffic and give you access to the accounts.",
   },
   {
     title: "Build for real conditions",
-    text: "Leads that arrive at midnight, voice notes in several languages, patchy connections, data that can’t leave the building. We design for how your business actually runs.",
+    text: "We test the details that matter to you, from booking on a phone to taking payments offline or handling questions in several languages.",
   },
 ];
 

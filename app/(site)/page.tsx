@@ -1,63 +1,65 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import AgentDemo from "@/components/site/AgentDemo";
-import ContactBand from "@/components/site/ContactBand";
-import { ArrowUpRight } from "@/components/site/Icons";
+import { COMPANY, COMPANY_SOCIAL, TEAM, WORK } from "@/lib/site";
+import ProjectLink from "@/components/site/ProjectLink";
 import WhatsAppLink from "@/components/site/WhatsAppLink";
-import Globe from "@/components/home/Globe";
-import HeroBrief from "@/components/home/HeroBrief";
-import { COMPANY, COMPANY_SOCIAL, TEAM, TESTIMONIALS } from "@/lib/site";
-import "./home.css";
+import Icon from "@/components/site/AgencyIcon";
+import Orbit from "@/components/home/Orbit";
+import Showcase, { type ShowcaseProject } from "@/components/home/Showcase";
+import shared from "@/components/site/agency.module.css";
+import styles from "@/components/home/home.module.css";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const CHATS = [
+const capabilities = [
   {
-    from: "Dubai",
-    lang: "Arabic",
-    msg: "هل توصلون إلى الشارقة اليوم؟",
-    rtl: true,
-    gloss: "Do you deliver to Sharjah today?",
-    reply: "Yes, today before 6 pm. Shall I book it?",
-    status: "Answered",
-    time: "23:41",
-    tone: "ok",
+    icon: "window",
+    name: "Web design & development",
+    text: "Help customers compare your services, book appointments and reach you on WhatsApp. We design for small screens first and give you a site you can update.",
+    href: "/services#web",
+    link: "Explore websites",
   },
   {
-    from: "Manchester",
-    lang: "English",
-    msg: "Can I move Friday’s booking to Monday?",
-    reply: "Done: Monday at 10:30. Confirmation sent.",
-    status: "Answered",
-    time: "23:44",
-    tone: "ok",
+    icon: "code",
+    name: "Custom software",
+    text: "Replace a patchwork of spreadsheets with a portal, dashboard or desktop application built around your team. We can keep essential tasks working even when the internet goes down.",
+    href: "/services#software",
+    link: "Explore software",
   },
   {
-    from: "Karachi",
-    lang: "Voice note",
-    msg: "“Pichle order ki shikayat hai…”",
-    gloss: "A complaint about a previous order.",
-    reply: "Passed to a person, who replies first thing in the morning.",
-    status: "To a person",
-    time: "23:52",
-    tone: "human",
+    icon: "spark",
+    name: "AI & automation",
+    text: "Answer common questions, route sales enquiries and search your own documents. We test on real examples and leave sensitive decisions with your team.",
+    href: "/services#agents",
+    link: "Explore automation",
   },
-];
+  {
+    icon: "cloud",
+    name: "Cloud & integrations",
+    text: "Connect the systems you already use. We deploy applications, set up monitoring and backups, and give you the documentation and account access to run them.",
+    href: "/services#cloud",
+    link: "Explore cloud services",
+  },
+] as const;
 
-const FAQ = [
-  {
-    q: "Where are you, and how do we work together?",
-    a: "We’re a team of three in Islamabad (UTC+5), working remotely with clients worldwide. Our day overlaps with mornings in the UK and Europe, the whole Gulf working day and late evenings in the US. Calls, documents and contracts are in English, and you can reach us on WhatsApp.",
-  },
-  {
-    q: "What does a project cost?",
-    a: "Projects start from $300. Every project has a fixed price, agreed in writing with the scope before work starts, and each quote estimates the monthly running costs too. One WhatsApp assistant we built costs under $5 a month to host.",
-  },
-  {
-    q: "What happens when the AI gets something wrong?",
-    a: "We test on real messages from your customers before launch and give you the accuracy number. When the assistant isn’t sure, it hands over to a person instead of guessing, and conversations are logged so mistakes get found and fixed. Your data stays in accounts you own.",
-  },
-];
+function clientProject(slug: string, art: "till" | "nexus", name: string, category: string): ShowcaseProject {
+  const project = WORK.find((w) => w.kind === "client" && w.slug === slug);
+  if (!project) throw new Error(`Missing featured project: ${slug}`);
+  return { name, category, art, href: `/work/${slug}`, summary: project.summary };
+}
 
-const quote = TESTIMONIALS[0];
+const featured = [
+  clientProject("offline-pos", "till", "Offline point of sale", "Retail software"),
+  {
+    name: "Prestige Dental",
+    category: "Website design · Concept",
+    art: "website",
+    href: "/demo1",
+    summary:
+      "A website concept for a local clinic. Patients can compare treatments, explore the practice and find directions on their phones. The imagery is illustrative.",
+  },
+  clientProject("nexus", "nexus", "Nexus", "Offline desktop software"),
+] satisfies ShowcaseProject[];
 
 export default function HomePage() {
   const organization = {
@@ -75,185 +77,77 @@ export default function HomePage() {
   };
 
   return (
-    <div className="home">
+    <div className={shared.frame}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
-
-      <section className="st-hero" aria-labelledby="hero-title">
-        <div className="st-wrap st-hero-grid">
-          <div className="st-hero-copy">
-            <h1 id="hero-title">Every message answered, wherever it’s sent from.</h1>
-            <p className="st-lead">
-              We’re a team of three building AI assistants and software that reply to your customers in their own
-              language, tested on your real messages before launch. Projects from $300, and a person is always reachable.
-            </p>
-            <HeroBrief />
-            <p className="st-alt">
-              Prefer to talk?{" "}
-              <WhatsAppLink
-                from="home-hero"
-                className="st-link"
-                text="Hi MJAsrar, I saw your website and I’d like to talk about a project."
-              >
-                Message us on WhatsApp
-              </WhatsAppLink>{" "}
-              or email{" "}
-              <a className="st-link" href={`mailto:${COMPANY.email}`}>
-                {COMPANY.email}
-              </a>
-            </p>
-          </div>
-
-          <div className="st-stage" aria-label="Example messages from customers around the world, and what happened to each">
-            <Globe />
-            {CHATS.map((c, i) => (
-              <article key={c.from} className={`chat chat-${i + 1}`} style={{ animationDelay: `${0.25 + i * 0.12}s` }}>
-                <header>
-                  <span>{c.from}</span>
-                  <span>{c.lang}</span>
-                </header>
-                <p className="chat-in" lang={c.rtl ? "ar" : undefined} dir={c.rtl ? "rtl" : undefined}>
-                  {c.msg}
-                </p>
-                {c.gloss && <p className="chat-gloss">{c.gloss}</p>}
-                <p className="chat-out">{c.reply}</p>
-                <span className={`pill pill-${c.tone}`}>
-                  <i aria-hidden="true" />
-                  {c.status} · {c.time}
-                </span>
-              </article>
-            ))}
-            <p className="stage-note">Example conversations, written to show how our assistants behave.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="st-sec" aria-labelledby="proof-title">
-        <div className="st-wrap">
-          <div className="st-intro">
-            <h2 id="proof-title">Shipped, and in use.</h2>
-            <p>Client systems for retail, export and government teams, and products of our own.</p>
-          </div>
-          <div className="bento">
-            <article className="tile tile-case">
-              <span className="tile-kind">Client work · WhatsApp sales assistant</span>
-              <h3>Leads in four languages, sorted before they reach sales.</h3>
-              <p>
-                A solar street-light manufacturer was paying $80 a month for a chatbot that couldn’t tell bulk buyers from
-                retail customers. We replaced it with an assistant that answers from the catalogue in English, Spanish,
-                French and Arabic, and passes serious buyers to the sales team.
-              </p>
-              <dl className="figs">
-                <div>
-                  <dt>98%</dt>
-                  <dd>accuracy across 256 test queries, measured before launch</dd>
-                </div>
-                <div>
-                  <dt>$80 → &lt;$5</dt>
-                  <dd>a month: the old subscription against hosting the new system</dd>
-                </div>
-              </dl>
-              <blockquote>
-                <p>“{quote.quote}”</p>
-                <footer>
-                  {quote.who}, {quote.where}
-                </footer>
-              </blockquote>
-              <Link className="st-link" href="/work/whatsapp-sales-assistant">
-                Read the case study <ArrowUpRight />
-              </Link>
-            </article>
-
-            <a className="tile tile-link tile-wide" href="https://recepza.mjasrar.site" target="_blank" rel="noopener noreferrer">
-              <span className="tile-kind">Our product · Live</span>
-              <h3>Recepza</h3>
-              <p>A WhatsApp receptionist for clinics in Pakistan. It answers patients and books appointments, day and night.</p>
-              <span className="tile-foot">
-                Approved by Meta for the WhatsApp Business Platform <ArrowUpRight />
-              </span>
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">
+            Digital solutions.
+            <br />
+            <span>Real growth.</span>
+          </h1>
+          <p>
+            MJAsrar is a technology agency in Islamabad. We build websites that bring in enquiries, custom software for
+            your team and AI tools that handle routine work.
+          </p>
+          <div className={styles.actions}>
+            <ProjectLink from="home-hero" className={shared.talk}>
+              Talk to our team <Icon name="ne" />
+            </ProjectLink>
+            <a className={shared.inline} href="#work">
+              See our work <Icon name="down" />
             </a>
-
-            <Link className="tile tile-link tile-wide" href="/work/autopsy">
-              <span className="tile-kind">Our product · Live</span>
-              <h3>Autopsy</h3>
-              <p>A 3D atlas of how cars work. Take one of four cars apart in the browser, start its engine and find faults.</p>
-              <span className="tile-foot">
-                <b>1,679 → 193</b> draw calls per frame after optimisation
-              </span>
-            </Link>
-
-            <Link className="tile tile-link" href="/work/nexus">
-              <span className="tile-kind">Client work · Government</span>
-              <h3>Nexus</h3>
-              <p>An offline investigation platform for the National Accountability Bureau. It never touches a network.</p>
-            </Link>
-            <Link className="tile tile-link" href="/work/offline-pos">
-              <span className="tile-kind">Client work · Retail</span>
-              <h3>Offline-first till</h3>
-              <p>Keeps a shop selling without internet, behind 332 automated tests.</p>
-            </Link>
-            <Link className="tile tile-link" href="/work/cowriteia">
-              <span className="tile-kind">Our product · Live</span>
-              <h3>CoWriteIA</h3>
-              <p>Three cooperating agents that keep track of characters and plot across a whole novel.</p>
-            </Link>
           </div>
         </div>
+        <Orbit />
       </section>
-
-      <section className="st-sec st-sec-line" aria-labelledby="demo-title">
-        <div className="st-wrap">
-          <div className="st-intro">
-            <h2 id="demo-title">One voice note, from arrival to reply.</h2>
-            <p>
-              A customer messages a solar distributor in Urdu, late at night. Choose a step to see what the assistant did,
-              and where a person took over.
-            </p>
-          </div>
-          <AgentDemo />
+      <Showcase projects={featured} />
+      <section className={styles.split} aria-labelledby="our-services">
+        <div className={styles.heading}>
+          <h2 id="our-services">
+            What we do<span>.</span>
+          </h2>
+          <Link className={shared.inline} href="/services">
+            All services <Icon name="ne" />
+          </Link>
         </div>
-      </section>
-
-      <section className="st-sec st-sec-line" aria-labelledby="team-title">
-        <div className="st-wrap team-grid">
-          <div className="st-intro">
-            <h2 id="team-title">Three people you can reach.</h2>
-            <p>
-              You talk to the people who build your system, on WhatsApp, email or a call. We design, build and look after
-              everything ourselves, from the first test set to support after launch.
-            </p>
-            <Link className="st-link" href="/about">
-              About the company <ArrowUpRight />
-            </Link>
-          </div>
-          <ul className="team">
-            {TEAM.map((t) => (
-              <li key={t.name}>
-                <span className="avatar" aria-hidden="true">
-                  {t.initials}
-                </span>
-                <b>{t.name}</b>
-                <span>{t.role}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="st-sec st-sec-line" aria-labelledby="faq-title">
-        <div className="st-wrap faq-grid">
-          <h2 id="faq-title">Before you get in touch.</h2>
-          <dl className="faq">
-            {FAQ.map((f) => (
-              <div key={f.q}>
-                <dt>{f.q}</dt>
-                <dd>{f.a}</dd>
+        <div>
+          {capabilities.map((item) => (
+            <details key={item.name} name="capabilities">
+              <summary>
+                <Icon name={item.icon} />
+                {item.name}
+                <Icon name="plus" />
+              </summary>
+              <div>
+                <p>{item.text}</p>
+                <Link href={item.href} className={shared.inline}>
+                  {item.link} <Icon name="ne" />
+                </Link>
               </div>
-            ))}
-          </dl>
+            </details>
+          ))}
         </div>
       </section>
-
-      <ContactBand />
+      <section className={styles.split} aria-labelledby="our-agency">
+        <h2 id="our-agency">
+          Our agency<span>.</span>
+        </h2>
+        <div className={styles.about}>
+          <p>Three founders in Islamabad, working with businesses around the world.</p>
+          <p>
+            Work directly with Junaid Asrar, Hashir Khan and Dilawar Rasool. We agree on scope and price up front, show
+            you a working prototype and stay involved after launch.
+          </p>
+          <WhatsAppLink
+            className={shared.inline}
+            from="home-about"
+            text="Hi Junaid, I’d like to talk about a project with MJAsrar."
+          >
+            Talk to Junaid <Icon name="ne" />
+          </WhatsAppLink>
+        </div>
+      </section>
     </div>
   );
 }

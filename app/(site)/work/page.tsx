@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactBand from "@/components/site/ContactBand";
+import ProjectArt from "@/components/home/ProjectArt";
 import WorkCover from "@/components/site/WorkCover";
 import { WORK, type CaseStudy } from "@/lib/site";
 
@@ -17,7 +18,11 @@ function Grid({ items }: { items: CaseStudy[] }) {
       {items.map((w) => (
         <li key={w.slug}>
           <Link className="work-card" href={`/work/${w.slug}`}>
-            <WorkCover w={w} index={WORK.indexOf(w)} total={WORK.length} />
+            {w.slug === "offline-pos" || w.slug === "nexus" ? (
+              <ProjectArt art={w.slug === "nexus" ? "nexus" : "till"} />
+            ) : (
+              <WorkCover w={w} />
+            )}
             <p className="label">
               {w.place}
               <span className="status" data-status={w.status}>
@@ -38,10 +43,12 @@ export default function WorkPage() {
     <>
       <header className="page-head">
         <div className="wrap">
-          <h1>Shipped, and in use.</h1>
+          <h1>
+            Our <span>work.</span>
+          </h1>
           <p className="page-lead">
-            Systems running for clients in government, retail and export, and products of our own, including Recepza, our
-            WhatsApp receptionist for clinics.
+            Explore client projects in retail, government and manufacturing, a website concept for a local clinic and
+            the products we build in-house.
           </p>
         </div>
       </header>
@@ -51,6 +58,21 @@ export default function WorkPage() {
           <div className="work-group">
             <h2 className="work-group-title">Client work</h2>
             <Grid items={WORK.filter((w) => w.kind === "client")} />
+          </div>
+          <div className="work-group">
+            <h2 className="work-group-title">Website concepts</h2>
+            <Link className="work-concept" href="/demo1" prefetch={false}>
+              <ProjectArt art="website" />
+              <div>
+                <p className="label">Concept · Healthcare</p>
+                <h3>Prestige Dental</h3>
+                <p>
+                  A mobile website concept for exploring treatments, finding directions and requesting a visit. Includes
+                  illustrative imagery.
+                </p>
+                <span className="st-link">Explore the demo ↗</span>
+              </div>
+            </Link>
           </div>
           <div className="work-group">
             <h2 className="work-group-title">Our own products</h2>

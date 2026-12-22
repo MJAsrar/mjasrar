@@ -6,9 +6,10 @@ import type { ReactNode } from "react";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { GA_ID } from "@/lib/analytics";
-import { COMPANY } from "@/lib/site";
+import { COMPANY, PRODUCT_LINKS } from "@/lib/site";
 import "./site.css";
 import "./studio.css";
+import "./agency.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-studio", display: "swap", adjustFontFallback: true });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
@@ -22,7 +23,7 @@ const themeInit = `try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="l
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.url),
   title: {
-    default: "MJAsrar — AI agents and software for business",
+    default: "MJAsrar — Websites, custom software & AI automation",
     template: "%s — MJAsrar",
   },
   description: COMPANY.description,
@@ -45,8 +46,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#08090b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafbff" },
+    { media: "(prefers-color-scheme: dark)", color: "#090d20" },
   ],
 };
 
@@ -65,7 +66,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader products={PRODUCT_LINKS} />
         <main id="main">{children}</main>
         <SiteFooter />
         <Analytics />

@@ -7,7 +7,7 @@ import { COMPANY, FOUNDER_LINKS, PRINCIPLES, TEAM } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "MJAsrar is a team of three in Islamabad building AI assistants and software for businesses worldwide: Junaid Asrar, Hashir Khan and Dilawar Rasool.",
+    "Meet Junaid Asrar, Hashir Khan and Dilawar Rasool, the founders of MJAsrar, an independent technology agency in Islamabad.",
   alternates: { canonical: "/about" },
 };
 
@@ -16,10 +16,9 @@ export default function AboutPage() {
     <>
       <header className="page-head">
         <div className="wrap">
-          <h1>AI assistants and software, built by three people you can reach.</h1>
+          <h1>Meet the people <span>behind MJAsrar.</span></h1>
           <p className="page-lead">
-            We build AI systems and the software around them for businesses and institutions worldwide, from our base in
-            Islamabad. You talk to the people who build your system, and we stay with you after launch.
+            We’re three founders in Islamabad building websites, software and AI tools for businesses around the world. You work directly with us from the first call through launch and support.
           </p>
         </div>
       </header>
@@ -27,7 +26,7 @@ export default function AboutPage() {
       <section className="sec" aria-labelledby="principles-title">
         <div className="wrap">
           <SectionHead n="01" label="Principles" id="principles-title" title="How we work.">
-            Four rules we learned shipping AI to real customers.
+            What you can expect when we work together.
           </SectionHead>
           <ul className="principles">
             {PRINCIPLES.map((p) => (
@@ -58,12 +57,11 @@ export default function AboutPage() {
           </div>
           <div className="founder-body">
             <p>
-              MJAsrar is three co-founders: Junaid Asrar, Hashir Khan and Dilawar Rasool. Between us we design, build, test
-              and support every system ourselves, so the people you speak to are the people doing the work.
+              When you start a project, we map out how your customers and team will use it. We share early designs, build a working version and walk you through the finished system.
             </p>
             <p>
               Junaid Asrar is an AI engineer who studied computer science at FAST–NUCES Islamabad and has built production AI
-              in industry roles: autonomous agents, retrieval systems and real-time computer vision.
+              for autonomous agents, document search and real-time computer vision.
             </p>
             <p>
               Competitive programming shaped Junaid’s approach to problems, with an ICPC regionals qualification in 2025 and

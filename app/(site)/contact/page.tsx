@@ -3,20 +3,25 @@ import BookCall from "@/components/site/BookCall";
 import CopyEmail from "@/components/site/CopyEmail";
 import ProjectBrief from "@/components/site/ProjectBrief";
 import WhatsAppLink from "@/components/site/WhatsAppLink";
-import { COMPANY } from "@/lib/site";
+import { COMPANY, PROJECT_SOURCES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Start a project",
-  description: "Tell MJAsrar what you want to build or automate. Send a short project brief or email us directly.",
+  description:
+    "Start a website, software or automation project with MJAsrar. Send a brief, book a call or speak to our team on WhatsApp.",
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ from?: string | string[] }> }) {
+  const { from } = await searchParams;
+  const source = PROJECT_SOURCES.find((s) => s === from) ?? "contact";
   return (
     <>
       <header className="page-head">
         <div className="wrap">
-          <h1>Start a project.</h1>
+          <h1>
+            Start a <span>project.</span>
+          </h1>
           <p className="page-lead">
             Tell us what you want to build or automate. A few sentences is enough. We reply within one working day, and
             projects start from $300.
@@ -26,7 +31,7 @@ export default function ContactPage() {
 
       <section className="sec">
         <div className="wrap contact-grid">
-          <ProjectBrief />
+          <ProjectBrief source={source} />
           <aside className="contact-aside" aria-label="Other ways to reach us">
             {COMPANY.booking && (
               <div>
@@ -39,7 +44,7 @@ export default function ContactPage() {
             )}
             <div>
               <h2 className="label">WhatsApp</h2>
-              <p>Message the team directly. A person replies, not a bot.</p>
+              <p>Message the team directly. Junaid replies personally.</p>
               <p className="aside-cta">
                 <WhatsAppLink
                   from="contact-page"

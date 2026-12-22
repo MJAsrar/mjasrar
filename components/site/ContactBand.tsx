@@ -10,10 +10,9 @@ export default function ContactBand({}: { n?: string }) {
     <section className="st-close" aria-labelledby="contact-title">
       <div className="st-wrap close-grid">
         <div>
-          <h2 id="contact-title">Tell us what your customers keep asking.</h2>
+          <h2 id="contact-title">What would you like to build?</h2>
           <p>
-            Send a short brief, book a call or message us. We reply within one working day, and if AI isn’t the right
-            answer, we’ll say so.
+            Tell us about your project. We’ll reply within one working day with questions or a time to talk.
           </p>
         </div>
         <div className="close-actions">

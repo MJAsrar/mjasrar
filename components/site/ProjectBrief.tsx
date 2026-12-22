@@ -172,7 +172,7 @@ export default function ProjectBrief({
           name="details"
           required
           maxLength={1200}
-          placeholder="For example: our ads bring in hundreds of WhatsApp messages a week, in Arabic and English, and we lose leads after hours."
+          placeholder="We need a new website where customers can compare services, book a visit and ask our team a question."
         />
       </div>
       <div className="field">

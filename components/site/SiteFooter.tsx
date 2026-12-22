@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { COMPANY, COMPANY_SOCIAL, NAV, SERVICES } from "@/lib/site";
-import Mark from "./Mark";
+import { COMPANY, COMPANY_SOCIAL, NAV } from "@/lib/site";
 import { FOCUSED } from "./SiteHeader";
 import WhatsAppLink from "./WhatsAppLink";
+import Icon from "./AgencyIcon";
+import ProjectLink from "./ProjectLink";
+import styles from "./agency.module.css";
 
 export default function SiteFooter() {
   const pathname = usePathname();
   const year = new Date().getFullYear();
-
-  // Offer pages keep visitors on the offer: legal line and WhatsApp only.
   if (FOCUSED.includes(pathname)) {
     return (
       <footer className="st-foot">
@@ -26,75 +26,41 @@ export default function SiteFooter() {
       </footer>
     );
   }
-
   return (
-    <footer className="st-foot st-foot-full">
-      <div className="st-wrap">
-        <div className="foot-grid">
-          <div className="foot-about">
-            <Link href="/" className="st-brand" aria-label="MJAsrar home">
-              <Mark size={24} />
-              <span>MJAsrar</span>
-            </Link>
-            <p>
-              A team of three in {COMPANY.city} building AI assistants and software for businesses worldwide. Projects from
-              $300.
-            </p>
-          </div>
-          <nav aria-label="Services">
-            <h2>Services</h2>
-            <ul>
-              {SERVICES.map((s) => (
-                <li key={s.slug}>
-                  <Link href={`/services#${s.slug}`}>{s.short}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+    <footer className={styles.footer}>
+      <div className={styles.frame}>
+        {pathname === "/" && (
+          <ProjectLink from="footer" className={styles.finalLink}>
+            Start a project <Icon name="ne" />
+          </ProjectLink>
+        )}
+        <div className={styles.footLinks}>
+          <Link href="/" aria-label="MJAsrar home">
+            MJAsrar
+          </Link>
           <nav aria-label="Company">
-            <h2>Company</h2>
-            <ul>
-              {NAV.map((n) => (
-                <li key={n.href}>
-                  <Link href={n.href}>{n.label}</Link>
-                </li>
-              ))}
-            </ul>
+            {NAV.map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/contact">Contact</Link>
           </nav>
-          <div>
-            <h2>Contact</h2>
-            <ul>
-              <li>
-                <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-              </li>
-              <li>
-                <WhatsAppLink
-                  from="footer"
-                  className=""
-                  text="Hi MJAsrar, I saw your website and I’d like to talk about a project."
-                >
-                  WhatsApp
-                </WhatsAppLink>
-              </li>
-              {COMPANY_SOCIAL.map((s) => (
-                <li key={s.href}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+          <WhatsAppLink from="footer" className={styles.wa} text="Hi Junaid, I’d like to discuss a project.">
+            WhatsApp
+          </WhatsAppLink>
         </div>
-        <div className="foot-legal">
-          <div className="foot-row">
-            <span>
-              © {year} {COMPANY.legalName}
-            </span>
-            <span>
-              {COMPANY.city}, {COMPANY.country} · {COMPANY.timezone}
-            </span>
-          </div>
+        <div className={styles.legal}>
+          <span>
+            © {year} {COMPANY.legalName} · {COMPANY.city}, {COMPANY.country}
+          </span>
+          {COMPANY_SOCIAL.map((link) => (
+            <a href={link.href} key={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          ))}
+          <a href="#main">Back to top ↑</a>
         </div>
       </div>
     </footer>

@@ -1,0 +1,233 @@
+.section {
+  padding-bottom: clamp(80px, 9vw, 160px);
+}
+.head,
+.arrows,
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.head {
+  padding-top: 27px;
+  border-top: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.head h2 {
+  margin-right: auto;
+  font-size: clamp(27px, 2.65vw, 52px);
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  font-weight: 540;
+}
+.head h2 span {
+  color: var(--s-accent);
+}
+.arrows {
+  display: none;
+  gap: 6px;
+  margin-left: 12px;
+}
+.arrows button {
+  background: none;
+  color: var(--s-ink);
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  border: 1px solid var(--s-line-2);
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+}
+.arrows button:hover {
+  background: var(--s-ink);
+  color: var(--s-bg);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.projects {
+  display: grid;
+  gap: 1.28vw;
+  grid-template-columns: 1fr 1.28fr 1fr;
+}
+.projects li {
+  min-width: 0;
+}
+.projects a {
+  display: block;
+}
+.cover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  aspect-ratio: 1.22;
+  width: 100%;
+  border-radius: 6px;
+  container-type: inline-size;
+  background: var(--s-panel);
+}
+.projects .cover {
+  height: min(24.5vw, 435px);
+  aspect-ratio: auto;
+}
+.cover > img,
+.screens {
+  object-fit: cover;
+  object-position: center 70%;
+  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+}
+@media (hover: hover) {
+  a:hover > .cover > img,
+  a:hover > .cover > .screens {
+    transform: scale(1.05);
+  }
+}
+.screens {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #abc4bc, #5b8076);
+}
+.screens img {
+  width: 77%;
+  height: auto;
+  border-radius: 1.4cqw;
+  box-shadow:
+    0 9cqw 15cqw -5cqw #0a2524ad,
+    0 1.1cqw 1.5cqw #05212320;
+  transform: perspective(160cqw) rotateY(7deg) rotateZ(-6deg);
+}
+.screens img + img {
+  width: 21%;
+  position: absolute;
+  right: 10%;
+  bottom: 10%;
+  border-radius: 3.2cqw;
+  border: 0.65cqw solid #122625;
+  transform: perspective(160cqw) rotateY(1deg) rotateZ(6deg);
+  box-shadow: 0 6cqw 9cqw #0013136b;
+}
+.caption {
+  margin-top: 17px;
+  gap: 8px;
+  letter-spacing: -0.034em;
+  font-size: clamp(18px, 1.6vw, 28px);
+  font-weight: 540;
+}
+.caption svg {
+  font-size: 0.82em;
+  flex: none;
+}
+.meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--s-ink-2);
+  font-size: clamp(14px, 1.12vw, 19px);
+  letter-spacing: -0.012em;
+}
+dialog.preview {
+  width: min(620px, 92%);
+}
+.preview .cover {
+  aspect-ratio: 1.85;
+  border-radius: 0;
+}
+.preview .screens img:first-child {
+  width: 60%;
+}
+.preview .screens img + img {
+  width: 17%;
+  right: 14%;
+}
+.copy {
+  padding: 30px 33px 35px;
+}
+.copy .meta {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+@media (max-width: 800px) {
+  .head {
+    margin-bottom: 18px;
+  }
+  .arrows {
+    display: flex;
+  }
+  .head a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .head h2 {
+    font-size: clamp(20px, 5.7vw, 31px);
+  }
+  .projects {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 16px;
+    scroll-snap-type: x mandatory;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 6px;
+    margin: -6px;
+    scroll-padding: 6px;
+  }
+  .projects li {
+    scroll-snap-align: start;
+  }
+  .projects .cover {
+    height: auto;
+    aspect-ratio: 1.26;
+  }
+  .caption {
+    font-size: 21px;
+    margin-top: 15px;
+  }
+  .screens img:first-child {
+    width: 82%;
+  }
+  .screens img + img {
+    width: 25%;
+    right: 6%;
+  }
+  .copy {
+    padding: 24px;
+  }
+  .preview .cover {
+    aspect-ratio: 1.4;
+  }
+  .preview .screens img:first-child {
+    width: 78%;
+  }
+  .preview .screens img + img {
+    width: 23%;
+    right: 7%;
+  }
+}
+@media (max-width: 360px) {
+  .arrows {
+    gap: 4px;
+    margin-left: 8px;
+  }
+  .arrows button {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .projects {
+    scroll-behavior: smooth;
+  }
+}
